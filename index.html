@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monitor de Recursos - Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>Monitor de Recursos</h1>
+      <p class="subtitle">CPU & RAM • Histórico</p>
+ <div class="monitor-controls">
+    <button id="btnStart" onclick="startMonitor()">Iniciar monitoramento</button>
+    <button id="btnStop" onclick="stopMonitor()">Parar monitoramento</button>
+    <p id="status-monitoramento">Status: parado</p>
+  </div>
+      <form id="filtro-form">
+        <label>
+          Host:
+          <select id="hostname-select">
+            <option value="todos">Todos</option>
+          </select>
+        </label>
+
+        <label>
+          Início:
+          <input type="datetime-local" id="inicio" required />
+        </label>
+
+        <label>
+          Fim:
+          <input type="datetime-local" id="fim" required />
+        </label>
+
+        <button type="submit">Atualizar gráficos</button>
+      </form>
+
+      <div class="stats">
+        <h2>Resumo</h2>
+        <div class="stat-card">
+          <span class="label">CPU média</span>
+          <span class="value" id="cpu-media">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">RAM média</span>
+          <span class="value" id="ram-media">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Qtd. registros</span>
+          <span class="value" id="qtd-registros">-</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="content-header">
+        <h2>Gráficos comparativos</h2>
+        <p>CPU x RAM e suas Médias Móveis Exponenciais (EMA)</p>
+      </header>
+
+      <section class="charts-grid">
+        <div class="chart-card">
+          <h3>CPU (%)</h3>
+          <canvas id="cpuChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Memória RAM (%)</h3>
+          <canvas id="ramChart"></canvas>
+        </div>
+        <div class="chart-card full">
+          <h3>CPU x RAM (comparação)</h3>
+          <canvas id="comparativoChart"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+/* --------------------------------------------------
+   VARIÁVEIS DE TEMA
+-------------------------------------------------- */
+:root {
+    --bg-dark: #0f172a;
+    --bg-panel: #1e293b;
+    --bg-card: #243044;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --accent: #22d3ee;
+    --accent-hover: #0ea5e9;
+    --danger: #ef4444;
+    --radius: 10px;
+}
+
+/* --------------------------------------------------
+   BASE
+-------------------------------------------------- */
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    display: flex;
+    height: 100vh;
+}
+
+h1, h2, h3 {
+    margin: 0;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* --------------------------------------------------
+   LAYOUT PRINCIPAL
+-------------------------------------------------- */
+.layout {
+    display: flex;
+    width: 100%;
+}
+
+/* --------------------------------------------------
+   SIDEBAR
+-------------------------------------------------- */
+.sidebar {
+    width: 280px;
+    background: var(--bg-panel);
+    padding: 22px;
+    border-right: 1px solid #1e293b;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.sidebar h1 {
+    font-size: 22px;
+    color: white;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: -10px;
+}
+
+.sidebar label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.sidebar input,
+.sidebar select {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-card);
+    border: 1px solid #334155;
+    border-radius: var(--radius);
+    color: white;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: var(--radius);
+    color: black;
+    background: var(--accent);
+    transition: 0.2s;
+}
+
+.sidebar button:hover {
+    background: var(--accent-hover);
+}
+
+/* --------------------------------------------------
+   CARDS DE RESUMO
+-------------------------------------------------- */
+.stats h2 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: var(--radius);
+    border: 1px solid #334155;
+}
+
+.stat-card .label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.stat-card .value {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 3px;
+    display: block;
+}
+
+/* --------------------------------------------------
+   ÁREA DO CONTEÚDO PRINCIPAL
+-------------------------------------------------- */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.content-header h2 {
+    font-size: 24px;
+}
+
+.content-header p {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+/* --------------------------------------------------
+   GRID DE GRÁFICOS
+-------------------------------------------------- */
+.chart-card {
+  position: relative;
+  height: 320px;        /* altura fixa pros gráficos de cima */
+  padding: 16px;
+}
+
+.chart-card.full {
+  height: 280px;        /* altura fixa pro gráfico de comparação */
+}
+
+.chart-card canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.monitor-controls {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.monitor-controls button {
+  padding: 10px;
+  background-color: #00cfff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+}
+
+.monitor-controls button:hover {
+  background-color: #00a8cc;
+}
+
+#status-monitoramento {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #ccc;
+}
+
